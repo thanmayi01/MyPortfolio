@@ -1,0 +1,488 @@
+<!-- Resume source: :contentReference[oaicite:1]{index=1} -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thanmayi Kondreddy — Full Stack & WebRTC Engineer</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    :root{
+      --bg:#0e0e10;           /* Theme 1 dark premium */
+      --surface:#121217;
+      --muted:#9aa4b2;
+      --text:#eef2f6;
+      --accent-start:#3fe3c7;
+      --accent-end:#5de0ff;
+      --glass: rgba(255,255,255,0.03);
+      --max-w:1120px;
+      --radius:14px;
+      --gap:20px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+      background:linear-gradient(180deg,var(--bg) 0%, #0b0b0c 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* Page container */
+    .wrap{max-width:var(--max-w);margin:48px auto;padding:36px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:20px;box-shadow:0 10px 40px rgba(5,8,15,0.8);position:relative;overflow:hidden}
+
+    /* Header */
+    header.site-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    .brand{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--text)}
+    .brand .logo-box{width:52px;height:52px;background:linear-gradient(135deg,var(--accent-start),var(--accent-end));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#041014;font-family:Sora;font-size:20px}
+    .brand .name{font-weight:700;font-family:Sora;font-size:18px}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:0.95rem}
+    nav a:hover{color:var(--text);background:var(--glass);transform:translateY(-2px)}
+
+    /* Hero section */
+    .hero{display:grid;grid-template-columns: 1fr 380px;gap:36px;align-items:center}
+    .intro h1{font-family:Sora;font-size:36px;margin:0 0 8px;color:var(--text)}
+    .intro .kicker{display:inline-block;padding:6px 10px;background:linear-gradient(90deg, rgba(63,227,199,0.12), rgba(93,224,255,0.08));color:var(--accent-start);font-weight:600;border-radius:8px;margin-bottom:14px}
+    .intro p{color:var(--muted);max-width:70%;margin-bottom:18px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-primary{background:linear-gradient(90deg,var(--accent-start),var(--accent-end));color:#041014;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(92,224,255,0.08);display:inline-flex;align-items:center;gap:10px}
+    .btn-ghost{border:1px solid rgba(255,255,255,0.04);padding:10px 14px;border-radius:10px;color:var(--text);text-decoration:none}
+
+    /* Profile card (rounded rectangle) */
+    .profile-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:18px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;align-items:center;gap:12px}
+    .photo{width:320px;height:360px;border-radius:18px;overflow:hidden;box-shadow:0 12px 40px rgba(4,6,10,0.6)}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .profile-meta{display:flex;gap:8px;align-items:center;width:100%;justify-content:space-between;padding-top:8px}
+    .meta-left{display:flex;flex-direction:column}
+    .meta-left .role{color:var(--muted);font-size:0.9rem}
+    .meta-left .location{color:var(--muted);font-size:0.85rem;margin-top:6px}
+
+    /* Sections general */
+    section{margin-top:40px}
+    .section-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    .section-head h3{font-family:Sora;margin:0;font-size:20px}
+    .section-head p{color:var(--muted);margin:0;font-size:0.95rem}
+
+    /* About layout */
+    .about-grid{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}
+    .about-text p{color:var(--muted);margin-bottom:12px}
+    .skills {display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+    .skill-pill{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:8px 12px;border-radius:999px;font-family:SFMono,monospace;color:var(--text);border:1px solid rgba(255,255,255,0.02);font-size:0.9rem}
+
+    /* Experience timeline */
+    .timeline{position:relative;padding-left:18px;border-left:2px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:18px}
+    .timeline-item{position:relative;padding:12px 18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));box-shadow:0 8px 20px rgba(2,6,10,0.6)}
+    .timeline-item::before{content:'';position:absolute;left:-10px;top:22px;width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--accent-start),var(--accent-end));box-shadow:0 6px 18px rgba(63,227,199,0.12)}
+    .timeline-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .company{font-weight:700}
+    .period{color:var(--muted);font-size:0.9rem}
+
+    /* Projects — horizontal scroll snap */
+    .carousel{display:flex;gap:18px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none}
+    .carousel::-webkit-scrollbar{display:none}
+    .project-card{min-width:560px;flex:0 0 560px;scroll-snap-align:center;border-radius:14px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 40px rgba(2,6,10,0.6);display:flex;gap:16px;align-items:center}
+    .proj-media{width:44%;height:160px;border-radius:10px;overflow:hidden;flex-shrink:0}
+    .proj-media img{width:100%;height:100%;object-fit:cover}
+    .proj-body{flex:1}
+    .proj-title{font-weight:700;margin-bottom:6px}
+    .proj-desc{color:var(--muted);margin-bottom:10px}
+    .tech-row{display:flex;gap:8px;flex-wrap:wrap}
+    .tech-pill{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-family:SFMono,monospace;color:var(--muted);font-size:0.85rem}
+
+    /* Achievements grid */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .ach-card{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+    .ach-card h4{margin:0 0 8px;font-weight:700;color:var(--text)}
+
+    /* Contact footer */
+    .contact-box{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:18px;border-radius:12px;background:linear-gradient(90deg, rgba(63,227,199,0.03), rgba(93,224,255,0.02));border:1px solid rgba(255,255,255,0.02)}
+    .socials a{color:var(--text);text-decoration:none;margin-right:12px}
+
+    /* small screens */
+    @media(max-width:920px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .about-grid{grid-template-columns:1fr}
+      .carousel .project-card{min-width:420px;flex:0 0 420px}
+      .grid-3{grid-template-columns:1fr}
+      .profile-card{align-items:center}
+      .photo{width:280px;height:320px}
+      .intro p{max-width:100%}
+    }
+    @media(max-width:520px){
+      .photo{width:220px;height:260px}
+      .project-card{min-width:320px;flex:0 0 320px}
+    }
+
+    /* subtle animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.2,.9,.3,1)}
+    .reveal.visible{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+
+    <!-- Header -->
+    <header class="site-header">
+      <a class="brand" href="#">
+        <div class="logo-box">TK</div>
+        <div>
+          <div class="name">Thanmayi Kondreddy</div>
+          <div style="font-size:12px;color:var(--muted)">Full Stack • DSA • MERN</div>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+        <a class="btn-primary" href="https://drive.google.com/file/d/1lP2fHyVYY53dt9dgDGn5xCiakITZ8SWR/view?usp=sharing" target="_blank" rel="noopener">Resume <i class="fas fa-download" style="font-size:12px"></i></a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="intro">
+        <div class="kicker reveal">B.Tech — Computer Science (AIML)</div>
+        <h1 id="hero-title" class="reveal">Thanmayi <span style="background:linear-gradient(90deg,var(--accent-start),var(--accent-end));-webkit-background-clip:text;background-clip:text;color:transparent">Kondreddy</span></h1>
+        <p class="reveal">I build scalable, real-time web systems and developer tools. My recent work includes a multi-participant WebRTC video-conferencing platform (custom TURN/STUN routing) and real-time trading systems. I care about reliable systems, clean code, and thoughtful UX.</p>
+
+        <div class="cta-row reveal">
+          <a class="btn-primary" href="#projects"><i class="fas fa-briefcase"></i>&nbsp; View Projects</a>
+          <a class="btn-ghost" href="#contact">Contact Me</a>
+        </div>
+
+        <div style="margin-top:18px" class="reveal">
+          <a href="https://github.com/thanmayi01" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none;margin-right:12px"><i class="fab fa-github"></i> GitHub</a>
+          <a href="https://www.linkedin.com/in/thanmayi-kondreddy-24777124b/" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none;margin-right:12px"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+          <a href="https://leetcode.com/u/THANMAYI01/" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none"><i class="fas fa-code"></i> LeetCode</a>
+        </div>
+      </div>
+
+      <!-- Profile card (rounded rectangle) -->
+      <aside class="profile-card reveal" aria-label="Profile">
+        <div class="photo" aria-hidden="true">
+          <!-- Place your image file 'thanmayi-deltax.png' next to index.html -->
+          <img src="thanmayi-deltax.png" alt="Thanmayi Kondreddy — photo">
+        </div>
+
+        <div class="profile-meta">
+          <div class="meta-left">
+            <div class="role">Bachelors in computer Science</div>
+            <div class="location">Bangalore, India</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:700">CGPA 9.54</div>
+            <div style="color:var(--muted);font-size:12px;margin-top:6px">Mohan Babu University</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <div class="section-head">
+        <h3>About</h3>
+        <p>Short summary & core technical areas</p>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <div class="about-text">
+            <p>I'm a B.Tech Computer Science student (AIML) with a strong foundation in data structures, algorithms, and systems engineering. I enjoy building robust real-time systems, developer-first APIs, and polished front-end experiences.</p>
+            <p>In recent projects I engineered WebRTC signaling and TURN/STUN routing to increase connection reliability, and optimized backend caching and DB queries for real-time trading simulations.</p>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4 style="margin:0 0 8px;color:var(--text)">Core Skills</h4>
+            <div class="skills">
+              <div class="skill-pill">Java</div>
+              <div class="skill-pill">Python</div>
+              <div class="skill-pill">JavaScript</div>
+              <div class="skill-pill">React</div>
+              <div class="skill-pill">Node.js</div>
+              <div class="skill-pill">WebRTC</div>
+              <div class="skill-pill">Socket.io</div>
+              <div class="skill-pill">MongoDB / PostgreSQL</div>
+              <div class="skill-pill">Salesforce (Apex, LWC)</div>
+              <div class="skill-pill">DSA • OOP</div>
+              <div class="skill-pill">MERN Fullstack</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side box: Quick stats -->
+        <div>
+          <div style="padding:14px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.03)">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <div style="font-weight:700">Experience</div>
+              <div style="color:var(--muted)">May 2025 – Jul 2025</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="font-weight:700">Accenture — Project Intern</div>
+              <div style="color:var(--muted);font-size:0.95rem">Built Salesforce automation, LWC components and improved platform scalability.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;padding:14px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.03)">
+            <div style="font-weight:700;margin-bottom:6px">Open Source</div>
+            <div style="color:var(--muted)">Contributor — multiple merged PRs impacting 500+ users</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="reveal">
+      <div class="section-head">
+        <h3>Experience</h3>
+        <p>Selected roles & contributions</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <div class="company">Accenture</div>
+            <div class="period">May 2025 – Jul 2025 • Bangalore</div>
+          </div>
+          <div style="color:var(--muted);font-size:0.95rem">
+            <ul style="margin:0;padding-left:18px">
+              <li>Developed scalable workflow automation for Salesforce event registrations using Apex & SOQL — reduced manual processing time by 60% across 1,500+ records.</li>
+              <li>Built reusable Lightning Web Components (LWC) improving UI responsiveness and task completion efficiency by 35%.</li>
+              <li>Designed validation flows and role-based controls — 40% fewer user errors during form submissions.</li>
+              <li>Improved platform scalability to support 3× more concurrent interactions.</li>
+              <li>Collaborated cross-functionally and improved delivery efficiency by 30%.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Add more timeline items below if needed -->
+      </div>
+    </section>
+    <!-- EDUCATION -->
+<section id="education" class="reveal">
+  <div class="section-head">
+    <h3>Education</h3>
+    <p>Academic background & achievements</p>
+  </div>
+
+  <div class="timeline">
+    
+    <!-- Mohan Babu University -->
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <div class="company">Mohan Babu University — Tirupati, India</div>
+        <div class="period">Oct 2022 – May 2026</div>
+      </div>
+      <div style="color:var(--muted);font-size:0.95rem">
+        <ul style="margin:0;padding-left:18px">
+          <li>Bachelor of Technology in Computer Science (AIML)</li>
+          <li>CGPA: <strong>9.54</strong></li>
+          <li>Coursework: Data Structures, Algorithms, OOP, OS, DBMS, Computer Architecture</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Narayana Junior College -->
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <div class="company">Narayana Junior College — Kurnool, India</div>
+        <div class="period">May 2020 – May 2022</div>
+      </div>
+      <div style="color:var(--muted);font-size:0.95rem">
+        <ul style="margin:0;padding-left:18px">
+          <li>MPC (Maths, Physics, Chemistry)</li>
+          <li>Percentage: <strong>97%</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Montessori Indus EM High School -->
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <div class="company">Montessori Indus EM High School — Kurnool, India</div>
+        <div class="period">Jun 2019 – May 2020</div>
+      </div>
+      <div style="color:var(--muted);font-size:0.95rem">
+        <ul style="margin:0;padding-left:18px">
+          <li>SSC (BSEAP)</li>
+          <li>Percentage: <strong>96%</strong></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <h3>Projects</h3>
+        <p>Selected projects demonstrating systems & front-end work</p>
+      </div>
+
+      <div class="carousel" aria-label="Projects carousel">
+        <!-- Project A -->
+        <article class="project-card" role="article">
+          <div class="proj-media">
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1400&q=80" alt="WebRTC Video Conferencing">
+          </div>
+          <div class="proj-body">
+            <div class="proj-title">WebRTC Video Conferencing Platform</div>
+            <div class="proj-desc">Multi-participant real-time platform with audio/video, chat, room management, and custom TURN/STUN routing. Achieved ~92% call success rate across NAT setups and improved network reliability by ~40%.</div>
+            <div class="tech-row">
+              <div class="tech-pill">React</div>
+              <div class="tech-pill">Socket.io</div>
+              <div class="tech-pill">WebRTC</div>
+              <div class="tech-pill">TURN/STUN</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project B -->
+        <article class="project-card" role="article">
+          <div class="proj-media">
+            <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=1400&q=80" alt="Real-time Trading">
+          </div>
+          <div class="proj-body">
+            <div class="proj-title">Real-Time Stock Trading Website</div>
+            <div class="proj-desc">Secure simulation platform with real-time APIs, caching and optimized DB queries — supported 10K+ simulated transactions in testing. Implemented JWT-based auth and security hardening.</div>
+            <div class="tech-row">
+              <div class="tech-pill">React</div>
+              <div class="tech-pill">Node.js</div>
+              <div class="tech-pill">MongoDB / PostgreSQL</div>
+              <div class="tech-pill">JWT</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project C -->
+        <article class="project-card" role="article">
+          <div class="proj-media">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80" alt="MERN Demo">
+          </div>
+          <div class="proj-body">
+            <div class="proj-title">MERN Fullstack Demo</div>
+            <div class="proj-desc">Demonstration app that showcases authentication, dashboard analytics, and responsive UI — great for interviews and demos.</div>
+            <div class="tech-row">
+              <div class="tech-pill">React</div>
+              <div class="tech-pill">Node</div>
+              <div class="tech-pill">MongoDB</div>
+              <div class="tech-pill">Chart.js</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p style="color:var(--muted);margin-top:14px">Tip: horizontally scroll the project strip. Each card is optimized for quick overview and recruiter reads.</p>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="reveal">
+      <div class="section-head">
+        <h3>Achievements</h3>
+        <p>Highlights & certifications</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="ach-card">
+          <h4>National Hackathon — Top 60</h4>
+          <div>Ranked in the top 60 teams out of 50,000+ participants (national-level)</div>
+        </div>
+
+        <div class="ach-card">
+          <h4>Open Source Contributor</h4>
+          <div>Consistent PRs merged, contributing improvements used by hundreds of devs.</div>
+        </div>
+
+        <div class="ach-card">
+          <h4>HackerRank — Silver</h4>
+          <div>Silver badge in Problem Solving, strong algorithmic accuracy and consistency.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal" style="margin-bottom:6px">
+      <div class="section-head">
+        <h3>Contact</h3>
+        <p>Let's build something great together</p>
+      </div>
+
+      <div class="contact-box">
+        <div>
+          <div style="font-weight:700">Interested in working together?</div>
+          <div style="color:var(--muted);margin-top:6px">Reach out for internships, collaborations or freelance work.</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:flex-end">
+          <a class="btn-primary" href="mailto:thanmayikondreddy@gmail.com"><i class="fas fa-envelope"></i>&nbsp; Email</a>
+          <div style="margin-top:8px;color:var(--muted);font-size:13px">thanmayikondreddy@gmail.com</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="margin-top:28px;text-align:center;color:var(--muted);font-size:13px">
+      <div style="margin-bottom:8px">
+        <a class="social" href="https://github.com/thanmayi01" target="_blank" rel="noopener" style="color:var(--muted);margin-right:10px"><i class="fab fa-github"></i></a>
+        <a class="social" href="https://www.linkedin.com/in/thanmayi-kondreddy-24777124b/" target="_blank" rel="noopener" style="color:var(--muted);margin-right:10px"><i class="fab fa-linkedin-in"></i></a>
+        <a class="social" href="https://leetcode.com/u/THANMAYI01/" target="_blank" rel="noopener" style="color:var(--muted)"><i class="fas fa-code"></i></a>
+      </div>
+      <div>Designed & built by Thanmayi Kondreddy • Resume source: :contentReference[oaicite:2]{index=2}</div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple reveal-on-scroll
+    (function(){
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if(e.isIntersecting){
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, {threshold: 0.12});
+      els.forEach(el => io.observe(el));
+    })();
+
+    // Smooth in-page link scrolling (offset)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){
+          ev.preventDefault();
+          const rect = target.getBoundingClientRect();
+          const offset = rect.top + window.pageYOffset - 80;
+          window.scrollTo({top: offset, behavior: 'smooth'});
+        }
+      });
+    });
+
+    // Accessible horizontal scrolling by keyboard (left/right arrows)
+    (function(){
+      const carousel = document.querySelector('.carousel');
+      if(!carousel) return;
+      carousel.addEventListener('keydown', (e) => {
+        if(e.key === 'ArrowRight') carousel.scrollBy({left: 420, behavior:'smooth'});
+        if(e.key === 'ArrowLeft') carousel.scrollBy({left: -420, behavior:'smooth'});
+      });
+      // Make focusable
+      carousel.setAttribute('tabindex','0');
+    })();
+  </script>
+</body>
+</html>
